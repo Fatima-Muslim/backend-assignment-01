@@ -1,0 +1,44 @@
+{
+  "name": "dummyjson-clone",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Production-ready Mock REST API & Developer Documentation Portal powered by Express, EJS, and MongoDB.",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "seed": "node scripts/seed.js",
+    "build": "node --check server.js && node --check config/db.js && node --check scripts/seed.js",
+    "lint": "node --check server.js && node --check config/db.js && node --check scripts/seed.js && node --check scripts/seedData.js && node --check controllers/postController.js && node --check controllers/productController.js && node --check controllers/userController.js && node --check controllers/recipeController.js && node --check utils/pagination.js && node --check middleware/errorHandler.js && node --check middleware/notFound.js"
+  },
+  "dependencies": {
+    "@google/genai": "^2.4.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-react": "^6.1.1",
+    "cors": "^2.8.6",
+    "dotenv": "^17.2.3",
+    "ejs": "^7.0.2",
+    "express": "^4.21.2",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "lucide-react": "^0.546.0",
+    "mongodb": "^7.10.0",
+    "motion": "^12.23.24",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^8.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.21",
+    "esbuild": "^0.25.0",
+    "mongodb-memory-server": "^11.4.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2"
+  }
+}

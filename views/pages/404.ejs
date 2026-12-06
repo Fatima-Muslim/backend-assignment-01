@@ -1,0 +1,22 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="page-main">
+  <section class="section error-section">
+    <div class="container error-card">
+      <p class="error-code-label">HTTP <%= typeof errorStatus !== 'undefined' ? errorStatus : 404 %></p>
+      <h1 class="error-title">
+        <%= typeof errorStatus !== 'undefined' && errorStatus >= 500 ? 'Service Temporarily Unavailable' : 'Page Not Found' %>
+      </h1>
+      <p class="error-description">
+        <%= typeof errorMessage !== 'undefined' && errorMessage ? errorMessage : `The route "${currentPath}" does not exist on this server.` %>
+      </p>
+      <div class="error-actions">
+        <a href="/" class="btn btn-primary">Return Home</a>
+        <a href="/docs" class="btn btn-secondary">Explore Documentation</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

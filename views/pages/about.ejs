@@ -1,0 +1,187 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="page-main">
+  <section class="page-hero">
+    <div class="container page-hero-inner">
+      <p class="hero-kicker">Architecture &amp; Engineering Overview</p>
+      <h1 class="page-title">About DummyJSON Clone</h1>
+      <p class="page-subtitle">
+        A full-stack mock REST API and documentation portal engineered with Node.js, Express, the native MongoDB driver, and server-rendered EJS templates.
+      </p>
+    </div>
+  </section>
+
+  <!-- Introduction & Objectives -->
+  <section class="section">
+    <div class="container about-two-col">
+      <div class="about-block">
+        <h2 class="section-title">Why This API Exists</h2>
+        <p class="body-prose">
+          Frontend and full-stack developers routinely need realistic, structured JSON datasets before a dedicated backend service is ready. Hardcoded local arrays fail to test network latency, pagination boundaries, HTTP 404 responses, and invalid query validation.
+        </p>
+        <p class="body-prose">
+          This platform solves that problem by providing a persistent, MongoDB-backed REST API alongside a live documentation portal where every sample payload matches the actual database schema.
+        </p>
+      </div>
+
+      <div class="about-block">
+        <h2 class="section-title">Project Objectives</h2>
+        <ul class="clean-list">
+          <li>Deliver fast, predictable REST endpoints across Posts, Products, Users, and Recipes.</li>
+          <li>Demonstrate clean MVC separation using ES Modules without ORM overhead.</li>
+          <li>Validate pagination and numeric route parameters with explicit HTTP error responses.</li>
+          <li>Provide an interactive browser testing playground directly inside the docs.</li>
+          <li>Support seamless deployment on both local Node.js servers and Vercel serverless functions.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Request-Response Lifecycle -->
+  <section class="section section-muted">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Request–Response Lifecycle</h2>
+        <p class="section-lead">
+          Every API call flows through validation, controller orchestration, and a pooled MongoDB connection.
+        </p>
+      </div>
+
+      <div class="lifecycle-track" aria-label="Request-Response Lifecycle">
+        <div class="lifecycle-step">
+          <span class="lifecycle-index tabular-nums">01</span>
+          <h3 class="lifecycle-label">Client</h3>
+          <p class="lifecycle-desc">Browser fetch, curl, or mobile app sends GET request</p>
+        </div>
+        <div class="lifecycle-arrow" aria-hidden="true">&rarr;</div>
+        <div class="lifecycle-step">
+          <span class="lifecycle-index tabular-nums">02</span>
+          <h3 class="lifecycle-label">Express Server</h3>
+          <p class="lifecycle-desc">Applies Helmet, CORS, rate limit, and JSON middleware</p>
+        </div>
+        <div class="lifecycle-arrow" aria-hidden="true">&rarr;</div>
+        <div class="lifecycle-step">
+          <span class="lifecycle-index tabular-nums">03</span>
+          <h3 class="lifecycle-label">API Routes</h3>
+          <p class="lifecycle-desc">Matches resource path and delegates to controller</p>
+        </div>
+        <div class="lifecycle-arrow" aria-hidden="true">&rarr;</div>
+        <div class="lifecycle-step">
+          <span class="lifecycle-index tabular-nums">04</span>
+          <h3 class="lifecycle-label">Controller</h3>
+          <p class="lifecycle-desc">Validates limit, skip, or numeric ID parameters</p>
+        </div>
+        <div class="lifecycle-arrow" aria-hidden="true">&rarr;</div>
+        <div class="lifecycle-step">
+          <span class="lifecycle-index tabular-nums">05</span>
+          <h3 class="lifecycle-label">MongoDB</h3>
+          <p class="lifecycle-desc">Queries indexed collection via cached MongoClient</p>
+        </div>
+        <div class="lifecycle-arrow" aria-hidden="true">&rarr;</div>
+        <div class="lifecycle-step">
+          <span class="lifecycle-index tabular-nums">06</span>
+          <h3 class="lifecycle-label">JSON Response</h3>
+          <p class="lifecycle-desc">Returns structured JSON payload or typed error</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- System & Database Architecture -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">System &amp; Database Architecture</h2>
+        <p class="section-lead">
+          Designed for connection reuse, predictable indexing, and strict separation of concerns.
+        </p>
+      </div>
+
+      <div class="arch-grid">
+        <div class="arch-card">
+          <h3>Native MongoClient Pooling</h3>
+          <p>
+            <code>config/db.js</code> initializes a single <code>MongoClient</code> instance and caches both the client and database handle globally so serverless and local handlers never reconnect per request.
+          </p>
+        </div>
+        <div class="arch-card">
+          <h3>Indexed Numeric Lookups</h3>
+          <p>
+            All four collections (<code>posts</code>, <code>products</code>, <code>users</code>, <code>recipes</code>) maintain unique ascending indexes on <code>id</code> for fast single-document retrieval.
+          </p>
+        </div>
+        <div class="arch-card">
+          <h3>Centralized Error Pipeline</h3>
+          <p>
+            Validation errors, missing IDs, unreachable database errors, and unknown routes funnel into dedicated middleware returning clean JSON for <code>/api/*</code> and HTML for pages.
+          </p>
+        </div>
+        <div class="arch-card">
+          <h3>Live Health Telemetry</h3>
+          <p>
+            <code>GET /api/health</code> executes an actual <code>db.command({ ping: 1 })</code> round-trip and returns HTTP 200 or 503 with measured latency rather than static status text.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technology Stack -->
+  <section class="section section-muted">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Technology Stack</h2>
+        <p class="section-lead">Core runtime, persistence, rendering, and deployment technologies powering the portal.</p>
+      </div>
+
+      <div class="stack-grid">
+        <div class="stack-item">
+          <span class="stack-name">Node.js</span>
+          <span class="stack-role">ES Modules Runtime</span>
+        </div>
+        <div class="stack-item">
+          <span class="stack-name">Express.js</span>
+          <span class="stack-role">HTTP Routing &amp; Middleware</span>
+        </div>
+        <div class="stack-item">
+          <span class="stack-name">MongoDB</span>
+          <span class="stack-role">Native MongoClient Driver</span>
+        </div>
+        <div class="stack-item">
+          <span class="stack-name">EJS</span>
+          <span class="stack-role">Server-Side Rendering</span>
+        </div>
+        <div class="stack-item">
+          <span class="stack-name">JavaScript</span>
+          <span class="stack-role">Interactive Playground</span>
+        </div>
+        <div class="stack-item">
+          <span class="stack-name">Vercel</span>
+          <span class="stack-role">Serverless Hosting</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Developer Information -->
+  <section class="section">
+    <div class="container">
+      <div class="developer-card">
+        <div>
+          <p class="developer-kicker">Maintainer &amp; Project Template</p>
+          <h2 class="section-title"><%= developerInfo.name %></h2>
+          <p class="body-prose">
+            <%= developerInfo.role %>. Replace these placeholder links in <code>routes/pageRoutes.js</code> with your own name, portfolio, and repository URL before publishing.
+          </p>
+        </div>
+        <div class="developer-links">
+          <a href="<%= developerInfo.portfolioUrl %>" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Portfolio Placeholder</a>
+          <a href="<%= developerInfo.githubUrl %>" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">GitHub Placeholder</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

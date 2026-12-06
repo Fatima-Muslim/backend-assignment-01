@@ -1,0 +1,384 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="docs-mobile-bar">
+  <div class="container docs-mobile-bar-inner">
+    <span class="docs-mobile-label">API Documentation</span>
+    <button
+      type="button"
+      class="btn btn-secondary btn-xs"
+      id="docsSidebarToggle"
+      aria-expanded="false"
+      aria-controls="docsSidebar"
+    >
+      Menu
+    </button>
+  </div>
+</div>
+
+<div class="container docs-layout">
+  <!-- Left Sidebar -->
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Documentation Navigation">
+    <nav class="docs-sidebar-nav">
+      <div class="sidebar-group">
+        <p class="sidebar-group-title">Overview</p>
+        <a href="#introduction" class="sidebar-link is-active" data-section="introduction">Introduction</a>
+        <a href="#getting-started" class="sidebar-link" data-section="getting-started">Getting Started</a>
+      </div>
+
+      <div class="sidebar-group">
+        <p class="sidebar-group-title">Resources</p>
+        <% docs.categories.forEach((cat) => { %>
+          <a href="#<%= cat.id %>" class="sidebar-link" data-section="<%= cat.id %>">
+            <span><%= cat.name %></span>
+            <span class="sidebar-count tabular-nums"><%= cat.count %></span>
+          </a>
+          <div class="sidebar-sublinks">
+            <% cat.endpoints.forEach((ep) => { %>
+              <a href="#<%= ep.id %>" class="sidebar-sublink" data-section="<%= ep.id %>"><%= ep.path %></a>
+            <% }) %>
+          </div>
+        <% }) %>
+      </div>
+
+      <div class="sidebar-group">
+        <p class="sidebar-group-title">Guides</p>
+        <a href="#pagination" class="sidebar-link" data-section="pagination">Pagination</a>
+        <a href="#error-handling" class="sidebar-link" data-section="error-handling">Error Handling</a>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- Main Documentation Content -->
+  <main class="docs-main">
+    <!-- Introduction -->
+    <section class="docs-section" id="introduction">
+      <h1 class="docs-page-title">API Documentation</h1>
+      <p class="docs-lead">
+        DummyJSON Clone exposes a read-only mock REST API powered by Express and MongoDB. Use these endpoints to prototype frontend components, validate pagination flows, and teach API integration.
+      </p>
+
+      <div class="docs-info-grid">
+        <div class="docs-info-item">
+          <span class="docs-info-label">Base URL</span>
+          <code class="docs-info-value"><%= baseUrl %>/api</code>
+        </div>
+        <div class="docs-info-item">
+          <span class="docs-info-label">HTTP Method</span>
+          <span class="docs-info-value">GET</span>
+        </div>
+        <div class="docs-info-item">
+          <span class="docs-info-label">Response Format</span>
+          <span class="docs-info-value">application/json (UTF-8)</span>
+        </div>
+        <div class="docs-info-item">
+          <span class="docs-info-label">Authentication</span>
+          <span class="docs-info-value">None required (Public read API)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Getting Started -->
+    <section class="docs-section" id="getting-started">
+      <h2 class="docs-section-title">Getting Started</h2>
+      <p class="docs-prose">
+        Combine the base URL with any resource path below. Every collection endpoint accepts <code>limit</code> and <code>skip</code> query parameters, while individual records are retrieved by numeric <code>id</code>.
+      </p>
+
+      <div class="endpoint-bar">
+        <span class="method-tag">GET</span>
+        <code class="endpoint-bar-url" id="docsBaseExampleUrl"><%= baseUrl %>/api/posts</code>
+        <button type="button" class="btn btn-secondary btn-xs copy-btn" data-copy-target="#docsBaseExampleUrl">Copy URL</button>
+      </div>
+
+      <div class="code-panel">
+        <div class="code-card-header">
+          <span class="code-lang-label">JavaScript · fetch</span>
+          <button
+            type="button"
+            class="copy-btn code-copy-btn"
+            data-copy-text="const response = await fetch('<%= baseUrl %>/api/posts');&#10;const data = await response.json();&#10;console.log(data.posts);"
+          >Copy Code</button>
+        </div>
+        <pre class="code-pre"><code class="language-js" data-highlight="js">const response = await fetch('<%= baseUrl %>/api/posts');
+const data = await response.json();
+console.log(data.posts);</code></pre>
+      </div>
+    </section>
+
+    <!-- Resource Categories & Endpoints -->
+    <% docs.categories.forEach((cat) => { %>
+      <section class="docs-section" id="<%= cat.id %>">
+        <div class="docs-category-header">
+          <div>
+            <h2 class="docs-section-title"><%= cat.name %></h2>
+            <p class="docs-prose"><%= cat.summary %></p>
+          </div>
+          <span class="docs-record-total tabular-nums"><%= cat.count %> documents in MongoDB</span>
+        </div>
+
+        <div class="endpoints-stack">
+          <% cat.endpoints.forEach((ep) => { %>
+            <article class="endpoint-card" id="<%= ep.id %>">
+              <div class="endpoint-card-header">
+                <div class="endpoint-title-group">
+                  <span class="method-tag"><%= ep.method %></span>
+                  <h3 class="endpoint-title"><%= ep.title %></h3>
+                  <code class="endpoint-path-inline"><%= ep.path %></code>
+                </div>
+                <div class="endpoint-header-actions">
+                  <button
+                    type="button"
+                    class="btn btn-secondary btn-xs copy-btn"
+                    data-copy-text="<%= ep.fullUrl %>"
+                  >Copy URL</button>
+                  <button
+                    type="button"
+                    class="btn-collapse"
+                    data-toggle-endpoint="<%= ep.id %>-body"
+                    aria-expanded="true"
+                  >Collapse</button>
+                </div>
+              </div>
+
+              <div class="endpoint-card-body" id="<%= ep.id %>-body">
+                <p class="endpoint-description"><%= ep.description %></p>
+
+                <!-- Parameters Table -->
+                <div class="params-block">
+                  <h4 class="sub-heading">
+                    <%= ep.type === 'collection' ? 'Query Parameters' : 'Path Parameters' %>
+                  </h4>
+                  <div class="table-wrap">
+                    <table class="params-table">
+                      <thead>
+                        <tr>
+                          <th>Parameter</th>
+                          <th>Location</th>
+                          <th>Type</th>
+                          <th>Default</th>
+                          <th>Description</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <% ep.params.forEach((p) => { %>
+                          <tr>
+                            <td><code><%= p.name %></code></td>
+                            <td><%= p.location %></td>
+                            <td class="tabular-nums"><%= p.type %></td>
+                            <td class="tabular-nums"><code><%= p.defaultVal %></code></td>
+                            <td><%= p.description %></td>
+                          </tr>
+                        <% }) %>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- Code Examples: JS Fetch + Sample JSON Response -->
+                <div class="code-split-grid">
+                  <div class="code-panel">
+                    <div class="code-card-header">
+                      <span class="code-lang-label">JavaScript · fetch</span>
+                      <button
+                        type="button"
+                        class="copy-btn code-copy-btn"
+                        data-copy-text="<%= ep.jsExample %>"
+                      >Copy Code</button>
+                    </div>
+                    <pre class="code-pre"><code class="language-js" data-highlight="js"><%= ep.jsExample %></code></pre>
+                  </div>
+
+                  <div class="code-panel">
+                    <div class="code-card-header">
+                      <span class="code-lang-label">Sample JSON Response</span>
+                      <button
+                        type="button"
+                        class="copy-btn code-copy-btn"
+                        data-copy-text="<%= ep.sampleResponse %>"
+                      >Copy JSON</button>
+                    </div>
+                    <pre class="code-pre"><code class="language-json" data-highlight="json"><%= ep.sampleResponse %></code></pre>
+                  </div>
+                </div>
+
+                <!-- Try It Yourself Interactive Playground -->
+                <div
+                  class="playground-box"
+                  data-playground
+                  data-endpoint-type="<%= ep.type %>"
+                  data-base-path="<%= ep.type === 'collection' ? ep.path : ep.path.replace('/:id', '') %>"
+                  data-base-url="<%= baseUrl %>"
+                >
+                  <div class="playground-header">
+                    <h4 class="sub-heading">Try It Yourself</h4>
+                    <div class="playground-url-preview">
+                      <span class="method-tag method-tag-sm">GET</span>
+                      <code data-resolved-url>
+                        <%= ep.type === 'collection' ? `${baseUrl}${ep.path}?limit=${ep.defaultLimit}&skip=${ep.defaultSkip}` : `${baseUrl}${ep.path.replace(':id', String(ep.defaultId))}` %>
+                      </code>
+                    </div>
+                  </div>
+
+                  <form class="playground-form" data-playground-form>
+                    <% if (ep.type === 'collection') { %>
+                      <div class="playground-inputs">
+                        <label class="input-group">
+                          <span>limit</span>
+                          <input
+                            type="number"
+                            name="limit"
+                            value="<%= ep.defaultLimit %>"
+                            min="1"
+                            max="<%= maxLimit %>"
+                            class="form-input tabular-nums"
+                          />
+                        </label>
+                        <label class="input-group">
+                          <span>skip</span>
+                          <input
+                            type="number"
+                            name="skip"
+                            value="<%= ep.defaultSkip %>"
+                            min="0"
+                            class="form-input tabular-nums"
+                          />
+                        </label>
+                      </div>
+                    <% } else { %>
+                      <div class="playground-inputs">
+                        <label class="input-group">
+                          <span>id</span>
+                          <input
+                            type="text"
+                            name="id"
+                            value="<%= ep.defaultId %>"
+                            placeholder="e.g. 1"
+                            class="form-input tabular-nums"
+                          />
+                        </label>
+                      </div>
+                    <% } %>
+
+                    <div class="playground-actions">
+                      <button type="submit" class="btn btn-primary btn-sm" data-send-btn>Send Request</button>
+                      <button type="button" class="btn btn-secondary btn-sm" data-clear-btn>Clear</button>
+                    </div>
+                  </form>
+
+                  <div class="playground-result" data-result-box hidden>
+                    <div class="playground-result-meta">
+                      <div class="result-badges">
+                        <span class="status-badge" data-status-badge>200 OK</span>
+                        <span class="response-time tabular-nums" data-time-badge>0 ms</span>
+                      </div>
+                      <button type="button" class="copy-btn code-copy-btn" data-copy-response>Copy Response</button>
+                    </div>
+                    <pre class="code-pre code-pre-result"><code class="language-json" data-result-json></code></pre>
+                  </div>
+                </div>
+              </div>
+            </article>
+          <% }) %>
+        </div>
+      </section>
+    <% }) %>
+
+    <!-- Pagination Guide -->
+    <section class="docs-section" id="pagination">
+      <h2 class="docs-section-title">Pagination</h2>
+      <p class="docs-prose">
+        All collection endpoints support offset pagination via <code>limit</code> and <code>skip</code> query parameters. Responses include <code>total</code>, <code>skip</code>, and <code>limit</code> metadata alongside the category array key (<code>posts</code>, <code>products</code>, <code>users</code>, or <code>recipes</code>).
+      </p>
+
+      <div class="table-wrap">
+        <table class="params-table">
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Value</th>
+              <th>Behavior</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Default <code>limit</code></td>
+              <td class="tabular-nums"><code><%= defaultLimit %></code></td>
+              <td>Applied automatically when <code>limit</code> is omitted.</td>
+            </tr>
+            <tr>
+              <td>Maximum <code>limit</code></td>
+              <td class="tabular-nums"><code><%= maxLimit %></code></td>
+              <td>Requests exceeding <code><%= maxLimit %></code> or below <code>1</code> return HTTP <code>400</code>.</td>
+            </tr>
+            <tr>
+              <td>Default <code>skip</code></td>
+              <td class="tabular-nums"><code>0</code></td>
+              <td>Negative or non-numeric values return HTTP <code>400</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Error Handling Guide -->
+    <section class="docs-section" id="error-handling">
+      <h2 class="docs-section-title">Error Handling</h2>
+      <p class="docs-prose">
+        All errors on <code>/api/*</code> routes return structured JSON objects containing a human-readable <code>message</code> and numeric HTTP <code>status</code> field.
+      </p>
+
+      <div class="table-wrap">
+        <table class="params-table">
+          <thead>
+            <tr>
+              <th>Status Code</th>
+              <th>Meaning</th>
+              <th>Trigger Condition</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="tabular-nums"><code>400</code></td>
+              <td>Bad Request</td>
+              <td>Negative/invalid <code>limit</code> or <code>skip</code>, or non-integer <code>:id</code>.</td>
+            </tr>
+            <tr>
+              <td class="tabular-nums"><code>404</code></td>
+              <td>Not Found</td>
+              <td>Document ID does not exist or API route is undefined.</td>
+            </tr>
+            <tr>
+              <td class="tabular-nums"><code>429</code></td>
+              <td>Too Many Requests</td>
+              <td>Client exceeded per-IP rate limit window.</td>
+            </tr>
+            <tr>
+              <td class="tabular-nums"><code>503</code></td>
+              <td>Service Unavailable</td>
+              <td>MongoDB cluster is unreachable or failed connectivity check.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="code-panel" style="margin-top: 1.25rem;">
+        <div class="code-card-header">
+          <span class="code-lang-label">Example 404 Error JSON</span>
+          <button
+            type="button"
+            class="copy-btn code-copy-btn"
+            data-copy-text='{"message": "Post with ID 999 not found", "status": 404}'
+          >Copy JSON</button>
+        </div>
+        <pre class="code-pre"><code class="language-json" data-highlight="json">{
+  "message": "Post with ID 999 not found",
+  "status": 404
+}</code></pre>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script defer src="/js/docs.js"></script>
+<%- include('../partials/footer') %>

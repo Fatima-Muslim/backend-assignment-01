@@ -1,0 +1,217 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="page-main">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <p class="hero-kicker">RESTful Mock Data Platform · Native MongoDB &amp; Express</p>
+        <h1 class="hero-title">Your Free Fake REST API for Development &amp; Testing</h1>
+        <p class="hero-description">
+          Explore a powerful mock REST API for testing applications, learning backend development, and building frontend prototypes.
+        </p>
+        <div class="hero-actions">
+          <a href="/docs" class="btn btn-primary">Explore Documentation</a>
+          <a href="#quick-start" class="btn btn-secondary">Get Started</a>
+        </div>
+      </div>
+
+      <div class="hero-visual-frame">
+        <img
+          src="/images/hero-api.jpg"
+          alt="Isometric illustration of modular REST API servers and JSON payload cards"
+          class="hero-visual-img"
+          referrerpolicy="no-referrer"
+          data-fallback-img
+        />
+        <div class="hero-visual-fallback" style="display: none;">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="3" width="20" height="7" rx="2"></rect>
+            <rect x="2" y="14" width="20" height="7" rx="2"></rect>
+            <line x1="6" y1="6.5" x2="6.01" y2="6.5"></line>
+            <line x1="6" y1="17.5" x2="6.01" y2="17.5"></line>
+          </svg>
+          <span>REST API · JSON Payloads</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dynamic Platform Statistics Strip -->
+    <div class="container stats-strip-wrap">
+      <% if (!stats.available) { %>
+        <div class="db-warning-banner" role="alert">
+          <strong>Database connection unavailable:</strong> Live collection statistics could not be loaded right now. Check <code>/api/health</code> for details.
+        </div>
+      <% } %>
+      <div class="stats-grid" aria-label="Live MongoDB Platform Statistics">
+        <div class="stat-item">
+          <span class="stat-label">Total Posts</span>
+          <span class="stat-value tabular-nums"><%= stats.posts %></span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Total Products</span>
+          <span class="stat-value tabular-nums"><%= stats.products %></span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Total Users</span>
+          <span class="stat-value tabular-nums"><%= stats.users %></span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Total Recipes</span>
+          <span class="stat-value tabular-nums"><%= stats.recipes %></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Start Section -->
+  <section class="section" id="quick-start">
+    <div class="container quickstart-grid">
+      <div class="quickstart-intro">
+        <h2 class="section-title">Quick Start</h2>
+        <p class="section-lead">
+          Query any resource directly with standard HTTP <code>GET</code> requests. No API keys, headers, or signup flow required.
+        </p>
+        <div class="endpoint-bar">
+          <span class="method-tag">GET</span>
+          <code class="endpoint-bar-url" id="quickStartUrl"><%= baseUrl %>/api/posts</code>
+          <button
+            type="button"
+            class="btn btn-secondary btn-xs copy-btn"
+            data-copy-target="#quickStartUrl"
+          >Copy URL</button>
+        </div>
+        <div class="quickstart-controls">
+          <button type="button" class="btn btn-primary btn-sm" id="runQuickDemoBtn">Run Live Request</button>
+          <a href="/docs" class="btn-text-link">View all 8 endpoints &rarr;</a>
+        </div>
+      </div>
+
+      <div class="code-card">
+        <div class="code-card-header">
+          <span class="code-lang-label">JavaScript · fetch</span>
+          <button
+            type="button"
+            class="copy-btn code-copy-btn"
+            data-copy-text="const response = await fetch('<%= baseUrl %>/api/posts?limit=3&skip=0');&#10;const data = await response.json();&#10;console.log(data);"
+          >Copy Code</button>
+        </div>
+        <pre class="code-pre"><code class="language-js" data-highlight="js">const response = await fetch('<%= baseUrl %>/api/posts?limit=3&skip=0');
+const data = await response.json();
+console.log(data);</code></pre>
+
+        <div class="quick-demo-output" id="quickDemoOutput" hidden>
+          <div class="quick-demo-meta">
+            <span id="quickDemoStatus" class="status-badge">200 OK</span>
+            <span id="quickDemoTime" class="tabular-nums muted-text">0 ms</span>
+          </div>
+          <pre class="code-pre code-pre-compact"><code id="quickDemoJson" class="language-json"></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- API Categories Section -->
+  <section class="section section-muted">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">API Categories</h2>
+        <p class="section-lead">
+          Four realistic MongoDB-backed collections ready for pagination, detail views, and state testing.
+        </p>
+      </div>
+
+      <div class="categories-grid">
+        <% categories.forEach((category) => { %>
+          <article class="category-card">
+            <div class="category-card-top">
+              <div class="category-icon" aria-hidden="true">
+                <% if (category.slug === 'posts') { %>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                  </svg>
+                <% } else if (category.slug === 'products') { %>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                  </svg>
+                <% } else if (category.slug === 'users') { %>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                <% } else { %>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+                    <path d="M7 2v20"></path>
+                    <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+                  </svg>
+                <% } %>
+              </div>
+              <span class="category-count tabular-nums"><%= category.count %> records</span>
+            </div>
+
+            <h3 class="category-name"><%= category.name %></h3>
+            <p class="category-description"><%= category.description %></p>
+
+            <div class="category-endpoints">
+              <% category.endpoints.forEach((ep, idx) => { %>
+                <code><%= ep %></code><% if (idx === 0) { %> <span class="sep" aria-hidden="true">·</span> <% } %>
+              <% }) %>
+            </div>
+
+            <a href="/docs#<%= category.slug %>" class="category-link">Explore API &rarr;</a>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Built for Developer Workflows</h2>
+        <p class="section-lead">
+          Predictable responses, clean architecture, and zero setup friction across frontend and backend projects.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-item">
+          <h3 class="feature-title">Free API</h3>
+          <p class="feature-text">Open read access for prototyping, classroom exercises, integration tests, and UI demos without billing setup.</p>
+        </div>
+        <div class="feature-item">
+          <h3 class="feature-title">RESTful Architecture</h3>
+          <p class="feature-text">Resource-oriented endpoints following consistent HTTP verbs, status codes, and clean URL structures.</p>
+        </div>
+        <div class="feature-item">
+          <h3 class="feature-title">JSON Responses</h3>
+          <p class="feature-text">Consistent UTF-8 JSON payloads with structured collection wrappers and clear error objects.</p>
+        </div>
+        <div class="feature-item">
+          <h3 class="feature-title">Pagination Support</h3>
+          <p class="feature-text">Built-in <code>limit</code> and <code>skip</code> query parameters backed directly by MongoDB cursor slicing.</p>
+        </div>
+        <div class="feature-item">
+          <h3 class="feature-title">Easy Integration</h3>
+          <p class="feature-text">CORS-enabled endpoints ready for browser <code>fetch</code>, Axios, React Query, curl, or server-side clients.</p>
+        </div>
+        <div class="feature-item">
+          <h3 class="feature-title">Developer-Friendly Documentation</h3>
+          <p class="feature-text">Interactive documentation portal featuring real-time request execution, response timing, and one-click copy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

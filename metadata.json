@@ -1,0 +1,6 @@
+{
+  "name": "DummyJSON Clone - Mock REST API & Documentation Portal",
+  "description": "A production-ready mock REST API and server-rendered developer documentation portal built with Node.js, Express, EJS, and the native MongoDB driver.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
