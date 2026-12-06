@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # DummyJSON Clone — Mock REST API & Developer Documentation Portal
 
 A production-ready full-stack mock REST API and server-rendered developer documentation portal built with **Node.js**, **Express.js**, **native MongoDB driver (`MongoClient`)**, and **EJS**.
@@ -131,4 +132,6 @@ dummyjson-clone/
    - `NODE_ENV`: `production`
 4. Deploy. `vercel.json` automatically bundles `views/**` and `public/**` alongside `server.js` and reuses cached `MongoClient` connections across invocations.
 # backend-assignment-01
+=======
+>>>>>>> a58a29ad3b527504d60993ce7f425349311b15c1
 # backend-assignment-01
